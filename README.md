@@ -99,7 +99,7 @@ The small merchant gateways are the quiet ones. NMI, Authorize.net, Elavon and H
 
 ### How the cells were read
 
-Every cell comes from a vendor's own docs, API reference or spec, changelog, terms or press release, on the date shown. The first two columns and the dispute column were read 2026-10-15, with Stripe and Braintree read again 2026-11-14 and 2026-11-17, and the Fiserv, Global Payments and Authorize.net dispute cells read 2026-11-21. The network column was read 2026-11-18. The rows were gathered with AI help. The claim behind each cell is the page it came from, which SCORECARD.md links, and scripts/recheck.ts lists the cells whose pages changed since.
+Every cell comes from a vendor's own docs, API reference or spec, changelog, terms or press release, on the date shown. The first two columns were read 2026-10-15, with Stripe and Braintree read again 2026-11-14 and 2026-11-17. The dispute column was first read 2026-10-15 and re-read in late November: Fiserv, Global Payments and Authorize.net 2026-11-21; Adyen, Square, Nuvei, NMI, Checkout.com, Shopify, Cybersource and Elavon 2026-11-22; the Shopify cell changed 2026-11-27 and the Checkout.com cell 2026-11-28. Worldpay's dispute docs did not load, so its cell is ASK, not a checked no. The network column was read 2026-11-18. The rows were gathered with AI help. The claim behind each cell is the page it came from, which SCORECARD.md links, and scripts/recheck.ts lists the cells whose pages changed since.
 
 Network column sources:
 
