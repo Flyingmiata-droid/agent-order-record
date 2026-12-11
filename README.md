@@ -71,7 +71,7 @@ When an AI agent places a card order, the fact that an agent did it can live in 
 | Stripe | YES (public preview) | YES PaymentIntent.agent_details | YES agentic network tokens | SILENT |
 | Braintree (PayPal) | YES | YES facilitator_details, response only | SILENT | SILENT |
 | Adyen | YES (limited, enterprise US) | PART request side | SILENT | SILENT |
-| Worldpay | YES (ACP) | PART paymentInstrument.type delegate | SILENT | ASK |
+| Worldpay | YES (ACP) | PART paymentInstrument.type delegate | SILENT | SILENT |
 | Checkout.com | YES | SILENT | ANN (marketing page only) | ANN (product page claim only) |
 | Shopify Payments | YES | SILENT | SILENT | PART (evidence only) |
 | Square | YES | SILENT | SILENT | SILENT |
@@ -91,7 +91,7 @@ Stripe is the one YES in the network column. Its shared payment token page says 
 
 The networks don't define a flag either. Visa's Trusted Agent Protocol and Mastercard's Web Bot Auth sign the agent's web requests to the merchant's site; their specs say nothing about the authorization message. Visa Intelligent Commerce and Mastercard Agent Pay carry the agent inside the token. EMVCo's draft agentic framework from September 2026 lists "Agentic Transaction Indicators" as later work. None of the network docs read adds a dispute reason code for agent orders.
 
-Even Stripe's signal is gone by the dispute. When a shared payment token payment is confirmed, Stripe clones the card's payment method, and its docs say refunds and reporting then behave as if the merchant had supplied that payment method directly. The Dispute object has no agent field. Of the first 16, the dispute objects of 11 were read field by field (Stripe, Braintree, PayPal, Fiserv, Global Payments, Adyen, Square, Nuvei, NMI, Checkout.com, Shopify Payments), and none has an agent field. Cybersource was read from its chargeback reports and Elavon in part, also with none. Authorize.net has no dispute product of its own: its support page says it does not handle card chargebacks and sends the merchant to its processor. Worldpay's dispute docs could not be read. One fraud rule engine reads an agent signal, Stripe Radar's is_agent_initiated, and that is Stripe's own detection, which does not reach the dispute either. The one move so far is Shopify's: since 2026-11-25 it adds a Payment authorization record (spending limit, approval at checkout, the assistant's name when known) to the chargeback response on agent orders, https://changelog.shopify.com/posts/get-more-evidence-for-chargebacks-on-agentic-orders. Its dispute object still has no agent field.
+Even Stripe's signal is gone by the dispute. When a shared payment token payment is confirmed, Stripe clones the card's payment method, and its docs say refunds and reporting then behave as if the merchant had supplied that payment method directly. The Dispute object has no agent field. Of the first 16, the dispute objects of 12 were read field by field (Stripe, Braintree, PayPal, Fiserv, Global Payments, Adyen, Square, Nuvei, NMI, Checkout.com, Shopify Payments, Worldpay), and none has an agent field. Cybersource was read from its chargeback reports and Elavon in part, also with none. Authorize.net has no dispute product of its own: its support page says it does not handle card chargebacks and sends the merchant to its processor. One fraud rule engine reads an agent signal, Stripe Radar's is_agent_initiated, and that is Stripe's own detection, which does not reach the dispute either. The one move so far is Shopify's: since 2026-11-25 it adds a Payment authorization record (spending limit, approval at checkout, the assistant's name when known) to the chargeback response on agent orders, https://changelog.shopify.com/posts/get-more-evidence-for-chargebacks-on-agentic-orders. Its dispute object still has no agent field.
 
 Nine rows were added on 2026-11-21 for firms named in Visa's Agentic Ready release, and they do not change that. Airwallex marks the payment attempt as agentic and names no agent. Getnet returns agentic_protocol in a sandbox only preview. Seven of the nine have a dispute or chargeback object and none carries an agent field. SCORECARD.md also sets what Visa's release says about each named firm next to what that firm's own docs show.
 
@@ -99,7 +99,7 @@ The small merchant gateways are the quiet ones. NMI, Authorize.net, Elavon and H
 
 ### How the cells were read
 
-Every cell comes from a vendor's own docs, API reference or spec, changelog, terms or press release, on the date shown. The first two columns were read 2026-10-15, with Stripe and Braintree read again 2026-11-14 and 2026-11-17. The dispute column was first read 2026-10-15 and re-read in late November: Fiserv, Global Payments and Authorize.net 2026-11-21; Adyen, Square, Nuvei, NMI, Checkout.com, Shopify, Cybersource and Elavon 2026-11-22; the Shopify cell changed 2026-11-27 and the Checkout.com cell 2026-11-28. Worldpay's dispute docs did not load, so its cell is ASK, not a checked no. The network column was read 2026-11-18. The rows were gathered with AI help. The claim behind each cell is the page it came from, which SCORECARD.md links, and scripts/recheck.ts lists the cells whose pages changed since.
+Every cell comes from a vendor's own docs, API reference or spec, changelog, terms or press release, on the date shown. The first two columns were read 2026-10-15, with Stripe and Braintree read again 2026-11-14 and 2026-11-17. The dispute column was first read 2026-10-15 and re-read in late November: Fiserv, Global Payments and Authorize.net 2026-11-21; Adyen, Square, Nuvei, NMI, Checkout.com, Shopify, Cybersource and Elavon 2026-11-22; the Shopify cell changed 2026-11-27, the Checkout.com cell 2026-11-28, and the Worldpay cell 2026-12-11, after its dispute docs failed to load in November. The network column was read 2026-11-18. The rows were gathered with AI help. The claim behind each cell is the page it came from, which SCORECARD.md links, and scripts/recheck.ts lists the cells whose pages changed since.
 
 Network column sources:
 
@@ -120,6 +120,11 @@ Dispute column sources read 2026-11-21:
 - Fiserv Disputes API v1.3.0 (EMEA developer portal): https://docs.fiserv.dev/public/docs/disputes
 - Global Payments Disputes Management guide: https://developer.globalpayments.com/docs/operations/disputes-management-guide
 - Authorize.net chargebacks: https://support.authorize.net/knowledgebase/Knowledgearticle/?code=000001216
+
+Dispute column sources read 2026-12-11:
+
+- Worldpay Disputes API v2.1.1: https://docs.worldpay.com/apis/globaldisputes
+- Worldpay Disputes API spec: https://docs.worldpay.com/api-specification/globaldisputes
 
 If a cell is wrong or out of date, open an issue with the link and the date you read it. That is the most useful thing anyone can send.
 

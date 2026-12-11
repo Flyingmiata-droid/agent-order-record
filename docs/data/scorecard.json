@@ -313,12 +313,18 @@
           "sources": []
         },
         "disputes": {
-          "code": "ASK",
+          "code": "SILENT",
           "note": "",
-          "detail": "Disputes: disputes doc did not load; ACP pages say nothing. ASK. Re-tried 2026-11-22: https://docs.worldpay.com/apis/disputes and /apis/globaldisputes load as a shell with no fields, the spec files return 403.",
+          "detail": "Disputes: silent. Disputes API v2.1.1 (release note 2026-09-02) was read field by field 2026-12-11: none of its case search, case detail, contest or document schemas has an agent field. Fields include caseId, chargebackType, reasonCode, orderId, transactionId, entryMode, disputeType and caseType. https://docs.worldpay.com/apis/globaldisputes , https://docs.worldpay.com/api-specification/globaldisputes . Worldpay's agentic commerce page claims agentic reporting and dispute tools built for non-human buyers, https://www.worldpay.com/en/agentic-commerce , but no documented dispute field carries it. Earlier tries, the last on 2026-11-22, did not load.",
           "sources": [
             {
-              "url": "https://docs.worldpay.com/apis/disputes"
+              "url": "https://docs.worldpay.com/apis/globaldisputes"
+            },
+            {
+              "url": "https://docs.worldpay.com/api-specification/globaldisputes"
+            },
+            {
+              "url": "https://www.worldpay.com/en/agentic-commerce"
             }
           ]
         },
