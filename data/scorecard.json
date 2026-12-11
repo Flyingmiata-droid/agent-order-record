@@ -1000,10 +1000,10 @@
         "disputes": {
           "code": "SILENT",
           "note": "",
-          "detail": "Disputes: \"Authorize.net does not handle credit card chargebacks\"; the merchant goes to its processor, https://support.authorize.net/knowledgebase/article/000001216/en-us (read 2026-11-21).",
+          "detail": "Disputes: \"Authorize.net does not handle credit card chargebacks\"; the merchant goes to its processor, https://support.authorize.net/knowledgebase/Knowledgearticle/?code=000001216 (read 2026-11-21).",
           "sources": [
             {
-              "url": "https://support.authorize.net/knowledgebase/article/000001216/en-us",
+              "url": "https://support.authorize.net/knowledgebase/Knowledgearticle/?code=000001216",
               "page_date": "2026-11-21"
             }
           ]

@@ -240,7 +240,7 @@ Disputes: silent. The chargeback webhook chargeback.batch.complete was read 2026
 
 No page says it accepts agent placed orders. API reference has no agent field (nearest: authorizationIndicator, deprecated authenticationIndicator), https://developer.authorize.net/api/reference/index.html. API change log last entry 2019-09-03. Visa's 2026-04-08 Intelligent Commerce Connect release does not name Authorize.net.
 
-Disputes: "Authorize.net does not handle credit card chargebacks"; the merchant goes to its processor, https://support.authorize.net/knowledgebase/article/000001216/en-us (read 2026-11-21).
+Disputes: "Authorize.net does not handle credit card chargebacks"; the merchant goes to its processor, https://support.authorize.net/knowledgebase/Knowledgearticle/?code=000001216 (read 2026-11-21).
 
 ### Elavon
 

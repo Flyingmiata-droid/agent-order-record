@@ -119,7 +119,7 @@ Dispute column sources read 2026-11-21:
 
 - Fiserv Disputes API v1.3.0 (EMEA developer portal): https://docs.fiserv.dev/public/docs/disputes
 - Global Payments Disputes Management guide: https://developer.globalpayments.com/docs/operations/disputes-management-guide
-- Authorize.net chargebacks: https://support.authorize.net/knowledgebase/article/000001216/en-us
+- Authorize.net chargebacks: https://support.authorize.net/knowledgebase/Knowledgearticle/?code=000001216
 
 If a cell is wrong or out of date, open an issue with the link and the date you read it. That is the most useful thing anyone can send.
 
@@ -147,7 +147,7 @@ Every scorecard cell comes from a vendor's own docs, API reference, changelog, t
 
 The first pass over the rows was done with AI help, and so was much of the code. The tests are the claim: 112 of them (109 run, 3 skipped where the sandbox refused the flow), against AEP's conformance vectors, Stripe's published field list, the CE 3.0 rules, UCP receipts, the gateway readers and the scorecard data. The UCP order receipts were also run through a verifier this repo did not write; see conformance/ucp-order-receipts.
 
-The first 16 rows were read 2026-10-15, with later re-reads dated in each cell; the nine rows added 2026-11-21 are current. A re-check on 2026-11-14 flagged about a third of the source pages as changed since the 2026-11-09 snapshot, and a few as unreachable. The count moves from run to run because some sites rate limit. Those cells have not been re-read yet.
+The first 16 rows were read 2026-10-15, with later re-reads dated in each cell; the nine rows added 2026-11-21 were read that day. A re-check on 2026-11-14 flagged about a third of the source pages as changed since the 2026-11-09 snapshot, and a few as unreachable. The count moves from run to run because some sites rate limit. Cells re-read after that carry their date in How the cells were read; the rest have not been re-read.
 
 No data from any employer or customer is in here. Test values are made up or come from the public vectors.
 
