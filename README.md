@@ -16,7 +16,7 @@ A gateway scorecard, as data. SCORECARD.md is the readable copy and data/scoreca
 
 A re-check script. scripts/recheck.ts fetches every source page again, hashes the text and lists the cells that lean on a page that changed. It never edits a cell. A person re-reads the page.
 
-An AEP chain check. src/aep.ts and src/jcs.ts do canonical JSON, the SHA-256 chain and Ed25519 signatures. They pass AEP conformance vectors a, b and h byte for byte.
+An AEP chain check. src/aep.ts and src/jcs.ts do canonical JSON, the SHA-256 chain and Ed25519 signatures. They pass the AEP v1.0.3 conformance vectors a, b and h byte for byte.
 
 A Stripe evidence renderer. src/stripe.ts takes a DisputeBundle and returns the ten text fields for Stripe dispute evidence, plus page text for the three file fields. It refuses a bundle whose verification failed, is cached or contradicts itself, an empty bundle, a chain whose hashes no longer match (unless you pass reverify: false, which gives a warning instead), and any output that looks like it holds a card number. Signatures are checked again only when you pass the public key. Without the key you get a warning, not a refusal.
 
@@ -138,7 +138,7 @@ The Stripe renderer does not fill the Visa CE 3.0 block yet. The check exists, b
 
 No Braintree, Adyen or PayPal renderer. Three readers pull the marker off a gateway object so far: Braintree (src/braintree.ts), Stripe (src/stripe-reader.ts) and Adyen (src/adyen.ts).
 
-sealedBundleHash is not checked. AEP has not pinned the bundle signature rule yet (its vector c is pending). Until then a chain cut short at the end, with its verification block edited to match, is not caught.
+sealedBundleHash is not checked. AEP has not pinned the bundle signature rule yet (its vector c is due in AEP v1.0.4). Until then a chain cut short at the end, with its verification block edited to match, is not caught.
 
 Bad input types (a number where text belongs, a missing block) throw a plain error, not a clean refusal.
 

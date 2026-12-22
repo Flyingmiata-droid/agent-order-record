@@ -5,27 +5,27 @@ import { hashArtifact, verifyChain } from '../src/aep.ts';
 
 const fx = (n: string) => JSON.parse(readFileSync(new URL('./fixtures/aep/' + n, import.meta.url), 'utf8'));
 
-test('AEP vector b: all 8 hashes, links and signatures check out', () => {
+test('AEP vector b: all 7 hashes, links and signatures check out', () => {
   const b = fx('b-chain.json');
-  assert.equal(b.artifacts.length, 8);
+  assert.equal(b.artifacts.length, 7);
   for (const a of b.artifacts) {
     const h = hashArtifact(a.hash_input);
     assert.equal(h.canonical, a.canonical_json, 'canonical bytes, artifact ' + a.sequence_number);
     assert.equal(h.tagged, a.current_hash, 'hash, artifact ' + a.sequence_number);
   }
   const r = verifyChain(b.artifacts, b.ed25519_public_key_base64);
-  assert.deepEqual(r, { hashChainIntact: true, signaturesValid: true, artifactsVerified: 8, errors: [] });
+  assert.deepEqual(r, { hashChainIntact: true, signaturesValid: true, artifactsVerified: 7, errors: [] });
   assert.equal(fx('keys.json').public_key_base64, b.ed25519_public_key_base64);
 });
 
 test('a changed payload breaks the chain at that artifact', () => {
   const b = fx('b-chain.json');
-  b.artifacts[5].hash_input.payload.total = 1;
+  b.artifacts[4].hash_input.payload.total = 1;
   const r = verifyChain(b.artifacts, b.ed25519_public_key_base64);
   assert.equal(r.hashChainIntact, false);
   assert.equal(r.signaturesValid, false);
-  assert.equal(r.artifactsVerified, 7);
-  assert.match(r.errors.join(' '), /artifact 6 \(cart\)/);
+  assert.equal(r.artifactsVerified, 6);
+  assert.match(r.errors.join(' '), /artifact 5 \(cart\)/);
 });
 
 test('a removed artifact breaks the previous_hash link', () => {

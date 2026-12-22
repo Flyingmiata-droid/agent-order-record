@@ -1,6 +1,6 @@
 {
   "description": "Vector (h): JCS canonicalization examples — NFC normalization, UTF-16 code-unit key order, integer representation, verbatim strings. Each case gives input(s), the expected canonical byte string, and its SHA-256.",
-  "spec_version": "aep-1.0.3-rc.2",
+  "spec_version": "aep-1.0.3",
   "cases": [
     {
       "name": "nfc-composed-vs-decomposed",
@@ -78,6 +78,19 @@
       ],
       "expected_canonical": "{\"A\":null,\"list\":[3,1,2],\"z\":{\"a\":1,\"b\":2}}",
       "expected_sha256": "sha256:0961d2819ad7a8cee2f63a35f66984019cb45ae2195deb8e70f3672e680cef18",
+      "all_inputs_must_match": false
+    },
+    {
+      "name": "key-order-non-bmp-utf16",
+      "description": "Member names outside the BMP sort by UTF-16 code unit (RFC 8785): U+1F600 is encoded as the surrogate pair D83D DE00, and D83D sorts below U+E000. Sorting by code point gives the opposite order and a different hash (4.1).",
+      "inputs": [
+        {
+          "": 1,
+          "😀": 2
+        }
+      ],
+      "expected_canonical": "{\"😀\":2,\"\":1}",
+      "expected_sha256": "sha256:28c95d1bbb2209223307e62f489020e8f9e0cfa16adf2daf6d88127a1e8dd22a",
       "all_inputs_must_match": false
     }
   ]

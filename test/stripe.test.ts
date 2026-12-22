@@ -10,7 +10,7 @@ const fx = (n: string) => JSON.parse(readFileSync(new URL('./fixtures/' + n, imp
 const schema = fx('stripe/evidence-param.json').evidence_param.properties as Record<string, { type?: string; maxLength?: number }>;
 const fileFields = fx('stripe/evidence-param.json').file_fields as string[];
 
-// AEP has not published a signed DisputeBundle yet (vector c is pending), so
+// AEP has not published a signed DisputeBundle yet (vector c is due in v1.0.4), so
 // this bundle is built here from vector b plus our own verification result.
 function bundle(): { b: DisputeBundle; key: string } {
   const v = fx('aep/b-chain.json');
@@ -48,8 +48,8 @@ test('every rendered field is a real Stripe evidence field of the right kind and
   assert.equal(out.evidence.shipping_tracking_number, '1Zvector001');
   assert.match(out.evidence.product_description as string, /quantity 1, unit price 45\.99 USD/);
   assert.match(out.evidence.product_description as string, /Order total 55\.00 USD/);
-  assert.match(out.evidence.uncategorized_text as string, /Artifacts verified: 8/);
-  assert.match(out.evidence.uncategorized_text as string, /\[8\] fulfillment/);
+  assert.match(out.evidence.uncategorized_text as string, /Artifacts verified: 7/);
+  assert.match(out.evidence.uncategorized_text as string, /\[7\] fulfillment/);
   assert.match(out.documents.receipt, /Amount authorized: 55\.00 USD/);
   assert.match(out.documents.receipt, /Card: visa ending 4242/);
 });
@@ -80,7 +80,7 @@ test('refuses an invalid, cached or tampered bundle (AEP 6.2)', () => {
   c.b.verification.verificationMode = 'cached';
   assert.throws(() => renderStripeEvidence(c.b, RAW), /cached/);
   const t = bundle();
-  (t.b.artifacts[6].hash_input.payload as Record<string, unknown>).amount = 1;
+  (t.b.artifacts[5].hash_input.payload as Record<string, unknown>).amount = 1;
   assert.throws(() => renderStripeEvidence(t.b, RAW, { publicKeyBase64: t.key }), /re-check failed/);
 });
 
@@ -92,8 +92,8 @@ test('no public key means a warning, not silence', () => {
 
 test('missing fulfillment gives a placeholder page and named omissions', () => {
   const { b } = bundle();
-  b.artifacts = b.artifacts.slice(0, 7);
-  b.verification.artifactsVerified = 7;
+  b.artifacts = b.artifacts.slice(0, 6);
+  b.verification.artifactsVerified = 6;
   const out = renderStripeEvidence(b, RAW);
   assert.match(out.documents.shipping_documentation, /No fulfillment artifact recorded/);
   assert.equal(out.omitted.filter((o) => /no fulfillment artifact/.test(o.reason)).length, 3);
@@ -121,7 +121,7 @@ test('our text limits are the Stripe write limits, field by field', () => {
 
 test('a long field is cut to the Stripe write limit on a word boundary', () => {
   const { b } = bundle();
-  const cart = b.artifacts[5].hash_input.payload as { items: Array<Record<string, unknown>> };
+  const cart = b.artifacts[4].hash_input.payload as { items: Array<Record<string, unknown>> };
   const one = cart.items[0];
   cart.items = Array.from({ length: 900 }, () => ({ ...one }));
   const out = renderStripeEvidence(b, RAW, { reverify: false });

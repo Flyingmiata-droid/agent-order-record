@@ -7,7 +7,7 @@ const fx = (n: string) => JSON.parse(readFileSync(new URL('./fixtures/aep/' + n,
 
 test('AEP vector h: canonicalization cases', () => {
   const h = fx('h-canonicalization.json');
-  assert.equal(h.cases.length, 5);
+  assert.equal(h.cases.length, 6);
   for (const c of h.cases) {
     for (const input of c.inputs) {
       const canon = canonicalize(input);

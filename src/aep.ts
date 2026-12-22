@@ -97,7 +97,7 @@ function ed25519Key(publicKeyBase64: string) {
 // Recomputes every current_hash, checks each previous_hash link, and, when a
 // public key is given, checks the Ed25519 signature over the raw 32 digest
 // bytes (AEP 4.3). It does not check sealedBundleHash: the bundle signature
-// rule is still open in the spec (vector c is pending).
+// rule is still open in the spec (vector c is due in v1.0.4).
 export function verifyChain(artifacts: ArtifactRecord[], publicKeyBase64?: string): ChainCheck {
   const errors: string[] = [];
   let hashOk = true;

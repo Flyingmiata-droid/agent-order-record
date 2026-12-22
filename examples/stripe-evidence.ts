@@ -11,7 +11,7 @@ const v = JSON.parse(readFileSync(new URL('../test/fixtures/aep/b-chain.json', i
 const check = verifyChain(v.artifacts, v.ed25519_public_key_base64);
 console.log('chain: ' + check.artifactsVerified + ' artifacts, hashes ' + (check.hashChainIntact ? 'intact' : 'BROKEN') + ', signatures ' + (check.signaturesValid === true ? 'valid' : 'not checked or invalid'));
 
-// AEP has not published a signed DisputeBundle vector yet (vector c is pending),
+// AEP has not published a signed DisputeBundle vector yet (vector c is due in v1.0.4),
 // so the bundle wrapper below is ours. The artifacts inside it are AEP's.
 const bundle: DisputeBundle = {
   transaction: { id: 'txn_vector_b', transactionType: v.transaction_type, status: 'sealed', interactionChannel: 'text_chat', createdAt: '2026-07-01T12:00:00Z', completedAt: '2026-07-01T12:46:00Z', sealedBundleHash: v.sealed_bundle_hash },
